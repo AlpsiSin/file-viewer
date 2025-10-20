@@ -10,50 +10,17 @@ To start a local development server, run:
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+# Комментарии
 
-## Code scaffolding
+## Плюсы
+- При перемещении аннотации изменяется transform. Это помогает избегать лишнего reflow страницы.
+- Использована стратегия OnPush и сигналы, для оптимизаций change detection.
+- lazy компонент viewer'a
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Минусы
+- Страницы документа отображаются все, что может привести к переполнению DOM (нужно добавить виртуализацию, контролируя кол-во элементов в DOM. Например виртуальный скролл или пагинация).
+- Нет ограничения на кол-во добавленных аннотаций, ситуация с переполнением DOM актуальна и тут. (Можно добавить ограничение или подумать как решить контроль кол-ва элементов посредством UX).
+- Зум работает на кнопках и приближает в левый верхний угол. Возможно решение на зуме через колесико будет удачнее и приближать к курсору.
+- Нет возможности перемещаться по документу мышкой (особенно при увеличенном масштабе), только через скроллы. Можно при зажатии следить за курсором и двигать документ.
+- Так как на аннотацию добавлены события mousedown и dbclick, то имеется коллизия событий. Обработано это через таймер с задержкой в ~200мс. Из-за этого ощущается небольшой лаг, возможно добавить кнопку как на удаление и перемещать перетаскивая за нее. (или кнопку на редактирование аннотации)
+- адаптивная верстка под мобильные не учитывалась
