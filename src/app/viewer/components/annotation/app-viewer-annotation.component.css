@@ -1,0 +1,58 @@
+.annotation {
+  position: absolute;
+  background: rgba(255, 255, 0, 0.3);
+  border-radius: 4px;
+  padding: 8px;
+  cursor: move;
+  user-select: none;
+  max-width: 200px;
+  word-wrap: break-word;
+}
+
+.annotation:hover {
+  background: rgba(255, 255, 0, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.annotation-input {
+  border: none;
+  background-color: transparent;
+  outline: none;
+  resize: none;
+}
+
+.annotation-content {
+  position: relative;
+}
+
+.annotation-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.delete-btn {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  background: darkgray;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: .6;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  background: gray;
+  transform: scale(1.1);
+}

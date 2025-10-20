@@ -1,0 +1,38 @@
+@if (isEditing || text()) {
+  <div
+    #annotation
+    class="annotation"
+    [style.left]="left()"
+    [style.top]="top()"
+    [style.transform]="'translate(-50%, -50%) translateX(' + leftTransform() + ') translateY(' + topTransform() + ')'"
+    (dblclick)="handleDbClick($event)"
+    (click)="handleClick($event)"
+    (mousedown)="handleMouseDown($event)"
+  >
+    @if (isEditing) {
+      <input
+        #input
+        name="annotation"
+        type="text"
+        [value]="text()"
+        (keydown.escape)="cancelEdit()"
+        (keydown.enter)="saveEdit(input.value)"
+        (blur)="saveEdit(input.value)"
+        class="annotation-input"
+        maxlength="255"
+        placeholder="annotation"
+      />
+    } @else {
+      <div class="annotation-content">
+        <span class="annotation-text">{{ text() }}</span>
+        <button
+          class="delete-btn"
+          (click)="remove(); $event.stopPropagation()"
+          title="Delete annotation"
+        >
+          ×
+        </button>
+      </div>
+    }
+  </div>
+}
