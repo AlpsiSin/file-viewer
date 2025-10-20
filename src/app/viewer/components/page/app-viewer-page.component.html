@@ -1,0 +1,15 @@
+<div #pageContainer
+     class="container"
+     (click)="onPageClick($event)"
+>
+  <img class="img" [src]="url()" [alt]="'Page ' + id()"/>
+
+  <div class="annotations-container">
+    @for (annotation of annotations(); track annotation.id) {
+      <app-viewer-annotation
+        [annotation]="annotation"
+        (positionChanged)="onChangeAnnotationPosition(annotation, $event)"
+      />
+    }
+  </div>
+</div>
