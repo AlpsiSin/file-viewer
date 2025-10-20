@@ -1,0 +1,40 @@
+:host {
+  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--tui-chart-categorical-16);
+  padding: .4rem .8rem;
+  height: 30px;
+}
+
+.title {
+  color: #fff;
+}
+
+.wrapper {
+  background-color: var(--tui-background-neutral-2-pressed);
+  height: calc(100vh - 30px);
+  width: 100%;
+  overflow: auto;
+  padding: 4rem 0;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.content {
+  width: 100%;
+  position: absolute;
+  transform-origin: top center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}

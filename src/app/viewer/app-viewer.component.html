@@ -1,0 +1,40 @@
+<header tuiHeader="body-l" class="header">
+  <hgroup tuiTitle>
+    <h3 class="title">{{ title() }}</h3>
+  </hgroup>
+  <aside tuiAccessories>
+    <button
+      tuiButton
+      appearance="accent"
+      type="button"
+      (click)="zoomOut()"
+    >
+      -
+    </button>
+    <span class="tui-text_body-m-2">Zoom: {{ (scale() * 100) | number:'1.0-0' }}%</span>
+    <button
+      tuiButton
+      appearance="accent"
+      type="button"
+      (click)="zoomIn()"
+    >
+      +
+    </button>
+    <button
+      tuiButton
+      appearance="accent"
+      type="button"
+      (click)="save()"
+    >
+      Save
+    </button>
+  </aside>
+</header>
+
+<section class="wrapper">
+  <div class="content" [style.scale]="scale()" [style.transform]="`translateX(${(scale() > 1 ? scale() : 0) * 10}%)`">
+    @for (page of document()?.pages; track page.number) {
+      <app-viewer-page [page]="page" (pageClick)="addAnnotation($event)"/>
+    }
+  </div>
+</section>
